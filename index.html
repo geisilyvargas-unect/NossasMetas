@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nossas Metas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- Paleta tropical, tratamento "produto": terracota/oliva como acento, muito branco ---- */
+    --sand:#ffffff;         /* fundo - branco */
+    --sand-2:#f0ece1;       /* trilho neutro (barras, preenchimentos sutis) */
+    --card:#ffffff;         /* cartão - branco */
+    --card-2:#fafaf8;       /* branco levemente frio p/ superfícies internas (colunas de kanban) */
+    --line:#e7e3da;         /* linhas - neutro claro, não mais "areia" carregada */
+    --field:#f5f4f0;        /* fundo de campos/tags/chips - neutro sobre branco */
+    --ink:#20201c;          /* texto - quase preto neutro, não mais marrom */
+    --ink-dim:#68655c;      /* texto secundário */
+    --ink-faint:#9c988c;    /* texto fraco */
+    --olive:#5c6b3c;        /* verde oliva - cor de peso (usada com moderação, tipo botão primário) */
+    --olive-deep:#414d2a;
+    --olive-soft:#7d8c56;
+    --a:#c26b43;            /* parceiro A - terracota */
+    --a-soft:#d98a5f;
+    --b:#c98a5a;            /* parceiro B - coral-areia queimado */
+    --b-soft:#e0a878;
+    --shared:linear-gradient(90deg,var(--a),var(--olive-soft));
+    --ok:#3a7d4f;
+    --warn:#c9932f;
+    --radius:12px;
+    --shadow:0 2px 10px -4px rgba(20,20,16,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1100px 720px at 8% -12%, rgba(92,107,60,.10), transparent 58%),
+      radial-gradient(1000px 720px at 106% -6%, rgba(194,107,67,.09), transparent 55%),
+      var(--sand);
+    color:var(--ink);
+    font-family:Inter,system-ui,sans-serif;
+    min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;
+    position:relative;overflow-x:hidden;
+  }
+  /* ---- Coqueiros: silhuetas ambientes (assinatura) ---- */
+  .palm{position:fixed;bottom:-8px;opacity:.12;pointer-events:none;z-index:0;color:var(--olive)}
+  .palm.left{left:-30px;width:190px;transform:scaleX(-1)}
+  .palm.right{right:-40px;width:230px}
+  @media(max-width:760px){.palm{opacity:.08;width:130px!important}}
+  .wrap{max-width:920px;margin:0 auto;padding:28px 20px 90px;position:relative;z-index:1}
+
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+  .brand h1{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(1.9rem,5vw,2.75rem);line-height:1.05;letter-spacing:-.03em;color:var(--ink)}
+  .brand h1 em{font-style:normal;font-weight:800;color:var(--a)}
+  .brand .sun{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--a);margin-left:.14em;vertical-align:.12em}
+  .brand p{color:var(--ink-dim);font-size:1rem;margin-top:8px;font-weight:400}
+  .couple{display:flex;align-items:center;gap:10px}
+  .who{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:7px 12px 7px 8px;border-radius:99px;font-size:.85rem;font-weight:600}
+  .avatar{border-radius:50%;display:inline-grid;place-items:center;font-weight:700;color:#fff;flex:none;background-size:cover;background-position:center;line-height:1;font-family:Inter,sans-serif}
+  .avatar.emoji{color:initial}
+  .who .edit{color:var(--ink-faint);cursor:pointer;font-size:.72rem;text-decoration:underline;background:none;border:none;font-family:inherit}
+  .plus{font-size:1rem;color:var(--olive-soft);background:none;border:none;cursor:pointer;padding:4px 6px;border-radius:8px;transition:.15s;font-family:inherit}
+  .plus:hover{background:var(--field);color:var(--olive)}
+
+  /* ---- Banner do casal: contador de dias juntos + lembretes próximos ---- */
+  .banner{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .banner-card{flex:1 1 200px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px -6px rgba(20,20,16,.1)}
+  .banner-ico{font-size:1.4rem;flex:none;line-height:1}
+  .banner-text{min-width:0}
+  .banner-title{font-weight:700;font-size:.88rem;color:var(--ink)}
+  .banner-sub{font-size:.78rem;color:var(--ink-dim);margin-top:1px}
+  .banner-card.warn{border-color:rgba(201,147,47,.35);background:#fdf9ef}
+  .banner-card.love{border-color:rgba(194,107,67,.3)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:0 4px 16px -12px rgba(20,20,16,.10)}
+  .stat .n{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:1.9rem;line-height:1;color:var(--olive)}
+  .stat .l{color:var(--ink-dim);font-size:.75rem;margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+  .stat.g .n{color:var(--a)}
+  @media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .composer{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:26px;box-shadow:var(--shadow)}
+  .composer .row{display:flex;gap:10px;flex-wrap:wrap}
+  .composer input[type=text]{flex:1 1 260px;min-width:0}
+  input,select{background:var(--field);border:1px solid var(--line);color:var(--ink);padding:11px 13px;border-radius:11px;font-family:inherit;font-size:.92rem;outline:none}
+  input::placeholder{color:var(--ink-faint)}
+  input:focus,select:focus{border-color:var(--olive-soft);box-shadow:0 0 0 3px rgba(125,140,86,.2)}
+  .seg{display:inline-flex;background:var(--field);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+  .seg button{border:none;background:none;color:var(--ink-dim);font-family:inherit;font-weight:600;font-size:.82rem;padding:7px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+  .seg button[data-on=a].on{background:var(--a);color:#fff}
+  .seg button[data-on=b].on{background:var(--b);color:#fff}
+  .seg button[data-on=shared].on{background:var(--shared);color:#fff}
+  .btn{border:none;font-family:inherit;font-weight:700;cursor:pointer;border-radius:11px;padding:11px 18px;font-size:.92rem;transition:.15s}
+  .btn.primary{background:var(--olive);color:var(--sand)}
+  .btn.primary:hover{background:var(--olive-deep);transform:translateY(-1px)}
+  .composer .meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+  .composer label.mini{color:var(--ink-faint);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-right:-4px}
+
+  .filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--ink-dim);font-family:inherit;font-weight:600;font-size:.82rem;padding:8px 14px;border-radius:99px;cursor:pointer;transition:.15s}
+  .chip.on{background:var(--olive);color:var(--sand);border-color:var(--olive)}
+  .filters .spacer{flex:1}
+  .view-seg{display:inline-flex;background:var(--field);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+  .view-seg button{border:none;background:none;color:var(--ink-dim);font-family:inherit;font-weight:600;font-size:.82rem;padding:7px 12px;border-radius:8px;cursor:pointer;transition:.15s}
+  .view-seg button.on{background:var(--olive);color:#fff}
+
+  /* ===================== KANBAN (geral e sub-kanban) ===================== */
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  @media(max-width:760px){.board{grid-template-columns:1fr;gap:22px}}
+  .col{background:var(--card-2);border:1px solid var(--line);border-radius:var(--radius);padding:14px;min-height:80px}
+  .col-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  .col-head h3{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:1rem;letter-spacing:-.01em}
+  .col[data-status=todo] .col-head{border-bottom-color:var(--ink-faint)}
+  .col[data-status=doing] .col-head{border-bottom-color:var(--warn)}
+  .col[data-status=done] .col-head{border-bottom-color:var(--ok)}
+  .col-count{font-size:.76rem;font-weight:700;color:var(--ink-faint);background:var(--field);border-radius:99px;padding:2px 9px}
+  .col-cards{display:flex;flex-direction:column;gap:10px;min-height:40px}
+  .col-empty{color:var(--ink-faint);font-size:.8rem;padding:14px 4px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+
+  /* card de meta dentro do kanban geral */
+  .kcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;cursor:pointer;transition:.15s;box-shadow:0 3px 10px -8px rgba(20,20,16,.12);border-left:3px solid var(--line)}
+  .kcard:hover{border-color:var(--olive-soft);transform:translateY(-1px)}
+  .kcard[data-owner=a]{border-left-color:var(--a)}
+  .kcard[data-owner=b]{border-left-color:var(--b)}
+  .kcard[data-owner=shared]{border-left:3px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--shared);background-origin:border-box;background-clip:padding-box,border-box}
+  .kcard-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:7px}
+  .kcard-title{font-weight:700;font-size:.92rem;line-height:1.3}
+  .kcard-del{flex:none;padding:2px;margin:-4px -4px 0 0;color:var(--ink-faint)}
+  .kcard-del:hover{color:var(--ink)}
+  .kcard-tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .kcard .tag{font-size:.66rem;padding:2px 7px}
+  .kcard-bar{height:5px;border-radius:99px;background:var(--sand-2);overflow:hidden;margin-top:9px}
+  .kcard-bar > div{height:100%;border-radius:99px}
+  .kcard[data-owner=a] .kcard-bar>div{background:var(--a)}
+  .kcard[data-owner=b] .kcard-bar>div{background:var(--b)}
+  .kcard[data-owner=shared] .kcard-bar>div{background:var(--shared)}
+
+  /* sub-kanban de etapas (dentro do planner) — mesmas colunas, cards menores */
+  .scard{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 11px;cursor:grab;transition:.15s;display:flex;align-items:flex-start;gap:8px}
+  .scard:hover{border-color:var(--olive-soft)}
+  .scard.dragging{opacity:.4}
+  .scard-title{font-weight:600;font-size:.88rem;flex:1;line-height:1.35}
+  .scard-due{font-size:.7rem;color:var(--ink-faint);margin-top:4px}
+  .scard-del{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:.85rem;flex:none;padding:2px}
+  .scard-del:hover{color:var(--ink)}
+  .col.dragover{outline:2px dashed var(--olive-soft);outline-offset:-4px;background:var(--card-2)}
+  .board-toggle{display:flex;gap:8px;align-items:center;margin:6px 0 14px}
+
+  .goals{display:flex;flex-direction:column;gap:34px}
+  /* ---- Seções agrupadas ---- */
+  .section{position:relative}
+  .section .sec-head{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+  .section .sec-head::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:70px;border-radius:2px}
+  .section[data-owner=shared] .sec-head::after{background:var(--shared)}
+  .section[data-owner=a] .sec-head::after{background:var(--a)}
+  .section[data-owner=b] .sec-head::after{background:var(--b)}
+  .sec-title{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:-.01em;line-height:1.1}
+  .section[data-owner=shared] .sec-title{color:var(--a)}
+  .section[data-owner=a] .sec-title{color:var(--a)}
+  .section[data-owner=b] .sec-title{color:var(--b)}
+  .sec-sub{color:var(--ink-dim);font-size:.82rem;margin-top:3px}
+  .sec-meta{font-size:.8rem;font-weight:600;color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sec-meta.muted{color:var(--ink-faint);font-weight:500}
+  .goals-list{display:flex;flex-direction:column;gap:14px}
+  .sec-empty{color:var(--ink-faint);font-size:.86rem;padding:14px 16px;background:var(--card);border:1px dashed var(--line);border-radius:var(--radius)}
+
+  .goal{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px;position:relative;transition:.2s;border-left:4px solid var(--line);box-shadow:0 4px 16px -12px rgba(20,20,16,.10);cursor:pointer}
+  .goal:hover{box-shadow:0 10px 26px -14px rgba(20,20,16,.16);transform:translateY(-1px)}
+  .goal:focus-visible{outline:2px solid var(--olive-soft);outline-offset:2px}
+  .goal[data-owner=a]{border-left-color:var(--a)}
+  .goal[data-owner=b]{border-left-color:var(--b)}
+  .goal[data-owner=shared]{border-left:4px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--shared);background-origin:border-box;background-clip:padding-box,border-box}
+  .goal.done{opacity:.66}
+  .goal.done .g-title{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+  .g-head{display:flex;align-items:flex-start;gap:12px}
+  /* badge circular com % ou check */
+  .g-badge{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--field);border:1px solid var(--line);margin-top:2px}
+  .g-badge-pct{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:.82rem;color:var(--ink-dim);font-variant-numeric:tabular-nums}
+  .g-badge.on{background:var(--ok);border-color:var(--ok)}
+  .g-badge svg{width:20px;height:20px}
+  .goal[data-owner=a] .g-badge:not(.on) .g-badge-pct{color:var(--a)}
+  .goal[data-owner=b] .g-badge:not(.on) .g-badge-pct{color:var(--b)}
+  .g-body{flex:1;min-width:0}
+  .g-title{font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:1.18rem;letter-spacing:-.01em}
+  .g-tags{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center}
+  .tag{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--field);color:var(--ink-dim);border:1px solid var(--line)}
+  .tag.cat{text-transform:capitalize}
+  .tag.own-a{color:var(--a);border-color:rgba(194,107,67,.4)}
+  .tag.own-b{color:var(--b);border-color:rgba(201,138,90,.5)}
+  .tag.own-shared{color:var(--a);border-color:rgba(194,107,67,.35);background:var(--field)}
+  .tag.due{color:var(--ink-dim)}
+  .tag.due.soon{color:var(--warn);border-color:rgba(201,147,47,.4)}
+  .tag.due.over{color:var(--a);border-color:rgba(194,107,67,.5)}
+  .g-actions{display:flex;gap:4px;flex:none}
+  .icon-btn{background:none;border:none;color:var(--ink-faint);cursor:pointer;padding:6px;border-radius:8px;font-size:1rem;transition:.15s;line-height:1}
+  .icon-btn:hover{background:var(--field);color:var(--ink)}
+
+  .prog{margin-top:14px}
+  .prog-bar{height:9px;border-radius:99px;background:var(--sand-2);overflow:hidden;position:relative}
+  .prog-bar.big{height:12px}
+  .prog-fill{height:100%;border-radius:99px;transition:width .35s cubic-bezier(.2,.8,.2,1);background:var(--olive)}
+  .goal[data-owner=a] .prog-fill{background:var(--a)}
+  .goal[data-owner=b] .prog-fill{background:var(--b)}
+  .goal[data-owner=shared] .prog-fill{background:var(--shared)}
+  .prog-foot{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:.78rem}
+  .steps-count{color:var(--ink-dim);font-weight:600}
+  .open-hint{color:var(--ink-faint);font-weight:600;opacity:0;transition:.15s}
+  .goal:hover .open-hint{opacity:1}
+
+  .empty{text-align:center;padding:50px 20px;color:var(--ink-faint)}
+  .empty .big{font-family:Inter,system-ui,sans-serif;font-size:1.4rem;color:var(--ink-dim);margin-bottom:6px}
+
+  footer{margin-top:40px;text-align:center;color:var(--ink-faint);font-size:.78rem;line-height:1.7}
+  footer .io{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+  footer .io button{background:var(--card);border:1px solid var(--line);color:var(--ink-dim);font-family:inherit;font-size:.8rem;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s}
+  footer .io button:hover{color:var(--ink);border-color:var(--olive-soft)}
+
+  /* ===================== PLANNER (painel) ===================== */
+  #planner,#profile{position:fixed;inset:0;z-index:80;background:var(--sand);overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,transform .25s,visibility .25s}
+  body.planner-open,body.profile-open{overflow:hidden}
+  body.planner-open #planner,body.profile-open #profile{opacity:1;visibility:visible;transform:none}
+  #planner::before,#profile::before{content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(1000px 640px at 6% -12%, rgba(92,107,60,.10), transparent 58%),
+      radial-gradient(900px 640px at 108% -6%, rgba(194,107,67,.09), transparent 55%)}
+  .pl-inner{max-width:760px;margin:0 auto;padding:24px 20px 80px;position:relative}
+  .pl-back{background:var(--card);border:1px solid var(--line);color:var(--ink-dim);font-family:inherit;font-weight:600;font-size:.85rem;padding:9px 14px;border-radius:99px;cursor:pointer;transition:.15s;margin-bottom:20px}
+  .pl-back:hover{color:var(--ink);border-color:var(--olive-soft);transform:translateX(-2px)}
+
+  .pl-hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:var(--shadow);border-top:3px solid var(--line);margin-bottom:26px}
+  .pl-hero[data-owner=a]{border-top-color:var(--a)}
+  .pl-hero[data-owner=b]{border-top-color:var(--b)}
+  .pl-hero[data-owner=shared]{border-top:5px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--shared);background-origin:border-box;background-clip:padding-box,border-box}
+  .pl-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pl-title{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.05;letter-spacing:-.02em;cursor:text}
+  .pl-title:hover{color:var(--olive)}
+  .pl-prog{margin-top:18px}
+  .pl-prog-top{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+  .pl-pct{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:2rem;line-height:1;color:var(--olive)}
+  .pl-hero[data-owner=a] .pl-pct{color:var(--a)} .pl-hero[data-owner=b] .pl-pct{color:var(--b)}
+  .pl-count{color:var(--ink-dim);font-size:.85rem;font-weight:600}
+  .pl-hero .prog-fill{background:var(--olive)}
+  .pl-hero[data-owner=a] .prog-fill{background:var(--a)}
+  .pl-hero[data-owner=b] .prog-fill{background:var(--b)}
+  .pl-hero[data-owner=shared] .prog-fill{background:var(--shared)}
+  .pl-doneflag{margin-top:12px;font-weight:700;color:var(--olive);font-size:.95rem}
+
+  .pl-block{margin-bottom:30px}
+  .pl-block-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  .pl-block-head h2{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:1.35rem}
+  .pl-hint{color:var(--ink-faint);font-size:.8rem;flex:1}
+  .view-seg.mini{padding:2px;border-radius:9px}
+  .view-seg.mini button{padding:5px 10px;font-size:.76rem;border-radius:7px}
+  .tag.status-todo{color:var(--ink-faint)}
+  .tag.status-doing{color:var(--warn);border-color:rgba(201,147,47,.4)}
+  .tag.status-done{color:var(--ok);border-color:rgba(92,107,60,.4)}
+  .pl-add{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .pl-add input[type=text]{flex:1 1 220px;min-width:0}
+  .pl-empty{color:var(--ink-faint);font-size:.88rem;padding:16px;background:var(--card);border:1px dashed var(--line);border-radius:14px;line-height:1.5}
+
+  /* etapas */
+  .steps-list{display:flex;flex-direction:column;gap:8px}
+  .step{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px;transition:.15s}
+  .step:hover{border-color:var(--olive-soft)}
+  .step.done{opacity:.6}
+  .step.done .step-title{text-decoration:line-through;text-decoration-color:var(--ink-faint)}
+  .check{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:var(--field);cursor:pointer;display:grid;place-items:center;transition:.15s}
+  .check:hover{border-color:var(--olive-soft)}
+  .check.on{background:var(--ok);border-color:var(--ok)}
+  .check svg{width:15px;height:15px;opacity:0;transform:scale(.5);transition:.15s}
+  .check.on svg{opacity:1;transform:scale(1)}
+  .step-body{flex:1;min-width:0}
+  .step-title{font-weight:600;font-size:.96rem}
+  .step-tags{margin-top:5px}
+
+  /* timeline de marcos */
+  .timeline{position:relative;padding-left:8px}
+  .timeline::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .ms{display:flex;align-items:flex-start;gap:14px;padding:6px 0 18px;position:relative}
+  .ms:last-child{padding-bottom:2px}
+  .ms-dot{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid var(--line);background:var(--sand);cursor:pointer;z-index:1;display:grid;place-items:center;transition:.15s;padding:0}
+  .ms-dot:hover{border-color:var(--olive-soft)}
+  .ms-dot svg{width:12px;height:12px}
+  .ms.done .ms-dot{background:var(--ok);border-color:var(--ok)}
+  .ms.soon .ms-dot{border-color:var(--warn)}
+  .ms.over .ms-dot{border-color:var(--a)}
+  .ms-body{flex:1;padding-top:1px}
+  .ms-title{font-weight:600;font-size:.98rem}
+  .ms.done .ms-title{text-decoration:line-through;text-decoration-color:var(--ink-faint);opacity:.7}
+  .ms-date{color:var(--ink-dim);font-size:.8rem;margin-top:3px}
+  .ms.over .ms-date b{color:var(--a)} .ms.soon .ms-date b{color:var(--warn)}
+  @media(max-width:520px){.pl-add .btn{flex:1}}
+
+  /* ===================== PERFIL (tela dedicada) ===================== */
+  .pf-inner{max-width:640px;margin:0 auto;padding:24px 20px 80px;position:relative}
+  .pf-hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;box-shadow:var(--shadow);border-top:3px solid var(--line);margin-bottom:26px;text-align:center}
+  .pf-hero[data-who=a]{border-top-color:var(--a)} .pf-hero[data-who=b]{border-top-color:var(--b)}
+
+  .pf-avatar-wrap{position:relative;display:inline-block;margin-bottom:14px}
+  .pf-avatar-wrap .avatar{width:96px;height:96px;font-size:2.1rem;box-shadow:0 6px 18px -8px rgba(0,0,0,.3)}
+  .pf-avatar-edit{position:absolute;right:-2px;bottom:-2px;width:32px;height:32px;border-radius:50%;background:var(--olive);color:#fff;border:3px solid var(--card);cursor:pointer;font-size:.85rem;display:grid;place-items:center}
+  .pf-avatar-edit:hover{background:var(--olive-deep)}
+  .pf-name-input{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:1.8rem;text-align:center;border:none;background:none;width:100%;color:var(--ink);border-bottom:2px solid transparent;padding:2px 4px}
+  .pf-name-input:focus{border-bottom-color:var(--olive-soft);outline:none}
+  .pf-name-input::placeholder{color:var(--ink-faint)}
+
+  .pf-avatar-menu{display:none;position:absolute;top:104px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px;z-index:10;width:270px}
+  .pf-avatar-menu.open{display:block}
+  .pf-avatar-menu .seg{width:100%;margin-bottom:10px}
+  .pf-avatar-menu .seg button{flex:1}
+  .emoji-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+  .emoji-grid button{background:var(--field);border:1px solid var(--line);border-radius:8px;font-size:1.1rem;padding:5px 0;cursor:pointer;transition:.1s}
+  .emoji-grid button:hover{background:var(--sand-2);transform:scale(1.1)}
+  .pf-file-btn{width:100%;background:var(--field);border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:center;font-size:.82rem;color:var(--ink-dim);cursor:pointer;font-weight:600}
+  .pf-file-btn:hover{border-color:var(--olive-soft)}
+
+  .pf-block{margin-bottom:26px}
+  .pf-block-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:9px;border-bottom:2px solid var(--line)}
+  .pf-block-head h2{font-family:Inter,system-ui,sans-serif;font-weight:900;font-size:1.2rem}
+  .pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:480px){.pf-grid{grid-template-columns:1fr}}
+  .pf-field label{display:block;color:var(--ink-faint);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;font-weight:700}
+  .pf-field input,.pf-field textarea,.pf-field .color-row{width:100%}
+  .pf-field textarea{resize:vertical;min-height:70px;font-family:inherit;line-height:1.5}
+  .color-row{display:flex;align-items:center;gap:10px;background:var(--field);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+  .color-row input[type=color]{width:38px;height:38px;border:none;border-radius:8px;padding:0;cursor:pointer;background:none}
+  .color-row .swatches{display:flex;gap:6px;flex-wrap:wrap}
+  .swatch{width:22px;height:22px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;flex:none}
+  .swatch:hover{box-shadow:0 0 0 2px var(--olive-soft)}
+
+  /* pets */
+  .pets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+  .pet-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;position:relative}
+  .pet-photo{width:100%;aspect-ratio:1;border-radius:10px;background:var(--field) center/cover no-repeat;display:grid;place-items:center;font-size:2rem;margin-bottom:8px;overflow:hidden}
+  .pet-name{font-weight:700;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pet-del{position:absolute;top:4px;right:4px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:.75rem;line-height:1}
+  .pet-add{background:var(--field);border:1.5px dashed var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--ink-dim);font-weight:600;font-size:.8rem;aspect-ratio:1;min-height:110px}
+  .pet-add:hover{border-color:var(--olive-soft);color:var(--ink)}
+  .pet-add .plus-ico{font-size:1.6rem;line-height:1;color:var(--olive-soft)}
+  .pf-hint-block{color:var(--ink-faint);font-size:.78rem;line-height:1.6;background:var(--field);border-radius:12px;padding:12px 14px;margin-top:8px}
+
+
+  #toast.show{transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+  /* ---- Confete de celebração (meta 100% concluída) ---- */
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:200;overflow:hidden}
+  .confetti-piece{position:absolute;top:-20px;border-radius:2px;will-change:transform,opacity;animation:confetti-fall linear forwards}
+  @keyframes confetti-fall{
+    0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:1}
+    100%{transform:translateY(105vh) translateX(var(--drift,0px)) rotate(var(--spin,360deg));opacity:.9}
+  }
+  @media (prefers-reduced-motion:reduce){.confetti-piece{animation:none;display:none}}
+</style>
+</head>
+<body>
+<!-- coqueiros ambientes -->
+<svg class="palm left" viewBox="0 0 120 200" fill="currentColor" aria-hidden="true"><path d="M58 200c-2-40-4-80-2-120 1-14 3-28 7-40l6 2c-4 12-6 25-7 39-2 40 0 80 2 119z"/><path d="M62 44C50 30 30 24 8 28c18 2 33 10 44 22-16-6-33-6-49 4 18-4 34-2 48 6-14 2-27 10-35 26 12-12 26-18 41-18-8 8-13 19-14 34 6-16 15-27 27-33 10 4 20 12 27 26-4-18-13-30-24-37 14-2 28 2 40 14-8-18-22-28-40-30 15-8 31-9 47-3-16-14-36-17-56-11 4-2 4-2 0-4z"/></svg>
+<svg class="palm right" viewBox="0 0 120 200" fill="currentColor" aria-hidden="true"><path d="M58 200c-2-40-4-80-2-120 1-14 3-28 7-40l6 2c-4 12-6 25-7 39-2 40 0 80 2 119z"/><path d="M62 44C50 30 30 24 8 28c18 2 33 10 44 22-16-6-33-6-49 4 18-4 34-2 48 6-14 2-27 10-35 26 12-12 26-18 41-18-8 8-13 19-14 34 6-16 15-27 27-33 10 4 20 12 27 26-4-18-13-30-24-37 14-2 28 2 40 14-8-18-22-28-40-30 15-8 31-9 47-3-16-14-36-17-56-11 4-2 4-2 0-4z"/></svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Nossas <em>metas</em><span class="sun"></span></h1>
+      <p>O que estamos construindo, juntos e cada um.</p>
+    </div>
+    <div class="couple" id="couple"></div>
+  </header>
+
+  <div class="banner" id="banner"></div>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="composer">
+    <div class="row">
+      <input type="text" id="title" placeholder="Nova meta… ex: Juntar R$ 10 mil pra viagem" onkeydown="if(event.key==='Enter')addGoal()">
+      <button class="btn primary" onclick="addGoal()">Adicionar</button>
+    </div>
+    <div class="meta">
+      <label class="mini">De quem</label>
+      <div class="seg" id="ownerSeg">
+        <button data-on="a" class="on" onclick="pickOwner('a')">—</button>
+        <button data-on="shared" onclick="pickOwner('shared')">Nós dois</button>
+        <button data-on="b" onclick="pickOwner('b')">—</button>
+      </div>
+      <label class="mini">Categoria</label>
+      <select id="cat">
+        <option value="viagem">✈️ Viagem</option>
+        <option value="finanças">💰 Finanças</option>
+        <option value="casa">🏡 Casa</option>
+        <option value="saúde">🌱 Saúde</option>
+        <option value="relacionamento">💞 Relacionamento</option>
+        <option value="outros">✨ Outros</option>
+      </select>
+      <label class="mini">Prazo</label>
+      <input type="date" id="due">
+    </div>
+  </section>
+
+  <div class="filters" id="filters">
+    <button class="chip on" data-f="all" onclick="setFilter('all')">Todas</button>
+    <button class="chip" data-f="a" onclick="setFilter('a')" id="fa">—</button>
+    <button class="chip" data-f="b" onclick="setFilter('b')" id="fb">—</button>
+    <button class="chip" data-f="shared" onclick="setFilter('shared')">Nós dois</button>
+    <div class="spacer"></div>
+    <button class="chip" data-f="active" onclick="setFilter('active')">Em aberto</button>
+    <button class="chip" data-f="done" onclick="setFilter('done')">Concluídas</button>
+    <div class="view-seg" id="viewSeg">
+      <button data-v="list" class="on" onclick="setView('list')" title="Ver em lista">☰ Lista</button>
+      <button data-v="board" onclick="setView('board')" title="Ver em quadro">▤ Kanban</button>
+    </div>
+  </div>
+
+  <section class="goals" id="goals"></section>
+
+  <footer>
+    <div class="io">
+      <button onclick="exportData()">⬇️ Exportar backup</button>
+      <button onclick="document.getElementById('imp').click()">⬆️ Importar backup</button>
+      <input type="file" id="imp" accept="application/json" style="display:none" onchange="importData(event)">
+    </div>
+    Os dados ficam salvos neste navegador. Exporte um backup para compartilhar ou guardar.
+  </footer>
+</div>
+
+<div id="planner" role="dialog" aria-modal="true" aria-label="Planner da meta"></div>
+<div id="profile" role="dialog" aria-modal="true" aria-label="Perfil do parceiro"></div>
+<div id="toast"></div>
+<div id="confetti"></div>
+
+<script>
+const KEY='casal_metas_v1';
+let state = load();
+let ownerPick='a', filter='all', currentView='list';
+
+function load(){
+  try{const raw=localStorage.getItem(KEY);if(raw) return migrate(JSON.parse(raw));}catch(e){}
+  return {profiles:{a:defaultProfile('a','Parceiro A'),b:defaultProfile('b','Parceiro B')}, couple:{since:''}, goals:[]};
+}
+function defaultProfile(who,name){
+  return {
+    name, avatar:'', avatarType:'initial', // avatarType: 'initial' | 'emoji' | 'photo'
+    color: who==='a' ? '#c26b43' : '#c98a5a',
+    birthday:'', bio:'', pets:[]
+  };
+}
+// Garante que toda meta tenha steps[] e milestones[]. Preserva metas antigas
+// que só tinham 'progress' manual, transformando esse valor numa etapa inicial.
+// Também migra etapas antigas (done:true/false) para o novo status de 3 estados
+// usado pelo kanban: 'todo' | 'doing' | 'done'.
+// E migra state.names (nome só) para state.profiles (perfil completo).
+function migrate(s){
+  if(!s.goals) s.goals=[];
+  s.goals.forEach(g=>{
+    if(!Array.isArray(g.steps)) g.steps=[];
+    if(!Array.isArray(g.milestones)) g.milestones=[];
+    if(g.notes===undefined) g.notes='';
+    g.steps.forEach(st=>{
+      if(!st.status) st.status = st.done ? 'done' : 'todo';
+      st.done = st.status==='done'; // mantém 'done' como espelho p/ compatibilidade
+    });
+  });
+  if(!s.profiles){
+    const oldNames = s.names || {a:'Parceiro A',b:'Parceiro B'};
+    s.profiles = {a:defaultProfile('a',oldNames.a), b:defaultProfile('b',oldNames.b)};
+  }
+  ['a','b'].forEach(who=>{
+    const p=s.profiles[who];
+    if(p.avatarType===undefined) p.avatarType = p.avatar ? 'emoji' : 'initial';
+    if(p.color===undefined) p.color = who==='a' ? '#c26b43' : '#c98a5a';
+    if(p.birthday===undefined) p.birthday='';
+    if(p.bio===undefined) p.bio='';
+    if(!Array.isArray(p.pets)) p.pets=[];
+  });
+  if(!s.couple) s.couple={since:''};
+  if(s.couple.since===undefined) s.couple.since='';
+  return s;
+}
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(state));
+}
+function initials(n){return n.trim().slice(0,2).toUpperCase()||'?';}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+
+// Desenha o avatar de um parceiro (foto, emoji, ou inicial colorida) num círculo de `size`px.
+function avatarHTML(who, size){
+  const p=state.profiles[who];
+  const style=`width:${size}px;height:${size}px;font-size:${Math.round(size*0.45)}px`;
+  if(p.avatarType==='photo' && p.avatar){
+    return `<span class="avatar" style="${style};background-image:url('${p.avatar}')"></span>`;
+  }
+  if(p.avatarType==='emoji' && p.avatar){
+    return `<span class="avatar emoji" style="${style};background:${lighten(p.color,.75)}">${p.avatar}</span>`;
+  }
+  return `<span class="avatar" style="${style};background:${p.color}">${initials(p.name)}</span>`;
+}
+
+// Deriva um tom "soft" (mais claro) de uma cor hex, misturando com branco.
+// Usado pra manter o par --a/--a-soft (ou --b/--b-soft) coerente quando
+// a cor do parceiro é customizada, sem precisar guardar 2 valores no perfil.
+function lighten(hex, amt){
+  const n=hex.replace('#','');
+  const r=parseInt(n.substring(0,2),16), g=parseInt(n.substring(2,4),16), b=parseInt(n.substring(4,6),16);
+  const mix=c=>Math.round(c+(255-c)*amt);
+  return `rgb(${mix(r)},${mix(g)},${mix(b)})`;
+}
+// Aplica as cores dos perfis nas CSS variables --a/--a-soft/--b/--b-soft.
+// Como todo o CSS já referencia var(--a) e var(--b), isso propaga sozinho
+// pra bordas de card, tags, badges e o gradiente das metas compartilhadas.
+function applyProfileColors(){
+  const root=document.documentElement.style;
+  const pa=state.profiles.a, pb=state.profiles.b;
+  root.setProperty('--a', pa.color);
+  root.setProperty('--a-soft', lighten(pa.color,.28));
+  root.setProperty('--b', pb.color);
+  root.setProperty('--b-soft', lighten(pb.color,.28));
+}
+
+function editCoupleSince(){
+  const cur=state.couple.since||'';
+  const raw=prompt('Data de início do relacionamento (AAAA-MM-DD):', cur);
+  if(raw===null) return; // cancelou
+  const trimmed=raw.trim();
+  if(trimmed==='' ){ state.couple.since=''; save(); renderCoupleBanner(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(trimmed) || isNaN(new Date(trimmed+'T00:00:00').getTime())){
+    toast('Data inválida — use o formato AAAA-MM-DD 🙂'); return;
+  }
+  state.couple.since=trimmed;
+  save(); renderCoupleBanner();
+  toast('Contador atualizado 💞');
+}
+
+// Dias corridos entre uma data (YYYY-MM-DD) e hoje, zerando a hora pra não
+// variar o resultado dependendo de que horas o navegador está calculando.
+function daysBetween(dateStr){
+  const d=new Date(dateStr+'T00:00:00');
+  const today=new Date(); today.setHours(0,0,0,0);
+  return Math.round((today-d)/86400000);
+}
+
+// Calcula quantos dias faltam para o próximo aniversário de uma data (YYYY-MM-DD).
+// Se o aniversário deste ano já passou, calcula pro ano que vem — esse é o caso
+// que mais gera bug em código de aniversário, então tratamos explicitamente.
+function daysUntilNextAnniversary(dateStr){
+  const d=new Date(dateStr+'T00:00:00');
+  const today=new Date(); today.setHours(0,0,0,0);
+  let next=new Date(today.getFullYear(), d.getMonth(), d.getDate());
+  if(next < today) next=new Date(today.getFullYear()+1, d.getMonth(), d.getDate());
+  return Math.round((next-today)/86400000);
+}
+
+function renderCoupleBanner(){
+  const cards=[];
+
+  // 1) Contador de dias juntos (se a data estiver preenchida)
+  if(state.couple && state.couple.since){
+    const days=daysBetween(state.couple.since);
+    if(days>=0){
+      cards.push(`<div class="banner-card love">
+        <span class="banner-ico">💞</span>
+        <div class="banner-text">
+          <div class="banner-title">${days} dias juntos</div>
+          <div class="banner-sub">desde ${new Date(state.couple.since+'T00:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</div>
+        </div>
+      </div>`);
+    }
+  }
+
+  // 2) Aniversário de cada parceiro, se estiver a 21 dias ou menos
+  ['a','b'].forEach(who=>{
+    const p=state.profiles[who];
+    if(!p.birthday) return;
+    const dias=daysUntilNextAnniversary(p.birthday);
+    if(dias<=21){
+      const txt = dias===0 ? 'É hoje! 🎉' : dias===1 ? 'É amanhã' : `Em ${dias} dias`;
+      cards.push(`<div class="banner-card warn">
+        <span class="banner-ico">🎂</span>
+        <div class="banner-text">
+          <div class="banner-title">Aniversário de ${esc(p.name)}</div>
+          <div class="banner-sub">${txt}</div>
+        </div>
+      </div>`);
+    }
+  });
+
+  // 3) Prazos vencendo em até 5 dias (ou já vencidos) — olha metas E etapas
+  const soon=[];
+  state.goals.forEach(g=>{
+    if(g.due && !goalDone(g)){
+      const d=daysBetween(g.due);
+      if(d>=-999 && -d<=5) soon.push({title:g.title, dias:-d});
+    }
+    (g.steps||[]).forEach(st=>{
+      if(st.due && st.status!=='done'){
+        const d=daysBetween(st.due);
+        if(-d<=5) soon.push({title:st.title, dias:-d});
+      }
+    });
+  });
+  if(soon.length){
+    soon.sort((a,b)=>a.dias-b.dias);
+    const worst=soon[0];
+    const txt = worst.dias<0 ? `Atrasado: "${esc(worst.title)}"` : worst.dias===0 ? `Vence hoje: "${esc(worst.title)}"` : `Vence em ${worst.dias}d: "${esc(worst.title)}"`;
+    const extra = soon.length>1 ? ` +${soon.length-1} outro${soon.length>2?'s':''}` : '';
+    cards.push(`<div class="banner-card warn">
+      <span class="banner-ico">⏰</span>
+      <div class="banner-text">
+        <div class="banner-title">Prazo próximo</div>
+        <div class="banner-sub">${txt}${extra}</div>
+      </div>
+    </div>`);
+  }
+
+  document.getElementById('banner').innerHTML = cards.join('');
+}
+
+// Progresso automático: % de etapas concluídas.
+// Sem etapas, cai no valor manual antigo (compatibilidade) ou 100 se marcada como feita.
+function goalPct(g){
+  if(g.steps && g.steps.length){
+    const done=g.steps.filter(s=>s.status==='done').length;
+    return Math.round(done/g.steps.length*100);
+  }
+  return g.done?100:(g.progress||0);
+}
+// Uma meta é considerada concluída quando todas as etapas estão feitas
+// (ou, sem etapas, pelo flag manual g.done).
+function goalDone(g){
+  if(g.steps && g.steps.length) return g.steps.every(s=>s.status==='done');
+  return !!g.done;
+}
+// Status da meta pro kanban geral: 'todo' (nada começado), 'doing' (em andamento),
+// 'done' (tudo concluído). Sem etapas, usa o flag manual como antes.
+function goalStatus(g){
+  if(goalDone(g)) return 'done';
+  if(g.steps && g.steps.length){
+    const started = g.steps.some(s=>s.status==='doing'||s.status==='done');
+    return started ? 'doing' : 'todo';
+  }
+  return (g.progress||0) > 0 ? 'doing' : 'todo';
+}
+const CAT_EMOJI={viagem:'✈️',finanças:'💰',casa:'🏡',saúde:'🌱',relacionamento:'💞',outros:'✨'};
+
+function render(){
+  applyProfileColors();
+  const a=state.profiles.a.name, b=state.profiles.b.name;
+  document.getElementById('couple').innerHTML=`
+    <div class="who">${avatarHTML('a',26)}${esc(a)}
+      <button class="edit" onclick="openProfile('a')">editar</button></div>
+    <button class="plus" onclick="editCoupleSince()" title="Data de início do relacionamento">+</button>
+    <div class="who">${avatarHTML('b',26)}${esc(b)}
+      <button class="edit" onclick="openProfile('b')">editar</button></div>`;
+  document.querySelector('#ownerSeg [data-on=a]').textContent=a;
+  document.querySelector('#ownerSeg [data-on=b]').textContent=b;
+  document.getElementById('fa').textContent=a;
+  document.getElementById('fb').textContent=b;
+  renderCoupleBanner();
+
+  const g=state.goals;
+  const done=g.filter(goalDone).length;
+  const avg=g.length?Math.round(g.reduce((s,x)=>s+goalPct(x),0)/g.length):0;
+  const shared=g.filter(x=>x.owner==='shared').length;
+  document.getElementById('stats').innerHTML=`
+    <div class="stat"><div class="n">${g.length}</div><div class="l">Metas</div></div>
+    <div class="stat"><div class="n">${done}</div><div class="l">Concluídas</div></div>
+    <div class="stat g"><div class="n">${shared}</div><div class="l">Compartilhadas</div></div>
+    <div class="stat"><div class="n">${avg}%</div><div class="l">Progresso médio</div></div>`;
+
+  // Filtro por status (aplicado dentro de cada seção)
+  const passStatus = x => filter==='active' ? !goalDone(x) : filter==='done' ? goalDone(x) : true;
+  // Filtro por dono decide QUAIS seções aparecem
+  const showShared = (filter==='all'||filter==='shared'||filter==='active'||filter==='done');
+  const showA      = (filter==='all'||filter==='a'||filter==='active'||filter==='done');
+  const showB      = (filter==='all'||filter==='b'||filter==='active'||filter==='done');
+
+  const bucket = owner => g.filter(x=>x.owner===owner && passStatus(x)).sort(sortGoals);
+
+  const sections=[];
+  if(showShared) sections.push(sectionHTML('shared','💞 Metas em conjunto','O que vocês dois estão construindo juntos.', bucket('shared')));
+  if(showA)      sections.push(sectionHTML('a',`🌴 Metas de ${esc(a)}`,'Objetivos individuais.', bucket('a')));
+  if(showB)      sections.push(sectionHTML('b',`🌴 Metas de ${esc(b)}`,'Objetivos individuais.', bucket('b')));
+
+  const wrap=document.getElementById('goals');
+  // Se não há NENHUMA meta em lugar nenhum
+  if(!g.length){
+    wrap.innerHTML=`<div class="empty"><div class="big">Nenhuma meta por aqui ainda</div>
+      <div>Adicione a primeira lá em cima — pode ser sua, dele(a), ou de vocês dois.</div></div>`;
+    return;
+  }
+
+  if(currentView==='board'){
+    // Kanban geral: todas as metas que passam nos filtros de dono/status, agrupadas por goalStatus
+    const passOwner = x => (filter==='all'||filter==='active'||filter==='done') ? true : x.owner===filter;
+    const visible = g.filter(passOwner).filter(passStatus);
+    wrap.innerHTML = boardHTML(visible);
+    return;
+  }
+
+  wrap.innerHTML=sections.join('');
+}
+
+function setView(v){
+  currentView=v;
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  render();
+}
+
+const STATUS_LABEL={todo:'A fazer',doing:'Em andamento',done:'Concluída'};
+function boardHTML(goals){
+  const cols=['todo','doing','done'].map(st=>{
+    const items=goals.filter(x=>goalStatus(x)===st);
+    const cards = items.length
+      ? items.map(kanbanCard).join('')
+      : `<div class="col-empty">Nada aqui</div>`;
+    return `<div class="col" data-status="${st}">
+      <div class="col-head"><h3>${STATUS_LABEL[st]}</h3><span class="col-count">${items.length}</span></div>
+      <div class="col-cards">${cards}</div>
+    </div>`;
+  }).join('');
+  return `<div class="board">${cols}</div>`;
+}
+function kanbanCard(x){
+  const ownerName=x.owner==='shared'?'Nós dois':state.profiles[x.owner].name;
+  const pct=goalPct(x);
+  return `<div class="kcard" data-owner="${x.owner}" onclick="openPlanner('${x.id}')">
+    <div class="kcard-head">
+      <div class="kcard-title">${esc(x.title)}</div>
+      <button class="icon-btn kcard-del" title="Excluir" onclick="event.stopPropagation();del('${x.id}')">🗑</button>
+    </div>
+    <div class="kcard-tags">
+      <span class="tag own-${x.owner}">${x.owner==='shared'?'💞 ':''}${esc(ownerName)}</span>
+      <span class="tag cat">${CAT_EMOJI[x.cat]||'✨'} ${esc(x.cat)}</span>
+    </div>
+    <div class="kcard-bar"><div style="width:${pct}%"></div></div>
+  </div>`;
+}
+
+function sortGoals(x,y){
+  const dx=goalDone(x), dy=goalDone(y);
+  if(dx!==dy) return dx?1:-1;
+  if(x.due&&y.due) return x.due.localeCompare(y.due);
+  if(x.due) return -1; if(y.due) return 1; return 0;
+}
+
+function sectionHTML(owner,title,subtitle,items){
+  // mini-resumo da seção
+  const total=items.length;
+  const done=items.filter(goalDone).length;
+  const avg=total?Math.round(items.reduce((s,x)=>s+goalPct(x),0)/total):0;
+  const meta = total
+    ? `<span class="sec-meta">${done}/${total} concluídas · ${avg}% no total</span>`
+    : `<span class="sec-meta muted">nenhuma ainda</span>`;
+  const body = total
+    ? `<div class="goals-list">${items.map(goalCard).join('')}</div>`
+    : `<div class="sec-empty">Sem metas ${owner==='shared'?'em conjunto':'aqui'} por enquanto. Escolha "${owner==='shared'?'Nós dois':'a pessoa'}" ao adicionar acima.</div>`;
+  return `<div class="section" data-owner="${owner}">
+    <div class="sec-head">
+      <div class="sec-title-wrap">
+        <h2 class="sec-title">${title}</h2>
+        <p class="sec-sub">${subtitle}</p>
+      </div>
+      ${meta}
+    </div>
+    ${body}
+  </div>`;
+}
+
+function goalCard(x){
+  const ownerName=x.owner==='shared'?'Nós dois':state.profiles[x.owner].name;
+  const done=goalDone(x);
+  const dueTag=x.due?dueLabel(x.due,done):'';
+  const pct=goalPct(x);
+  const nSteps=x.steps.length, nDone=x.steps.filter(s=>s.status==='done').length;
+  const stepInfo = nSteps
+    ? `${nDone}/${nSteps} etapas`
+    : 'sem etapas ainda · abrir p/ planejar';
+  return `<div class="goal ${done?'done':''}" data-owner="${x.owner}" onclick="openPlanner('${x.id}')" role="button" tabindex="0"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPlanner('${x.id}')}">
+    <div class="g-head">
+      <div class="g-badge ${done?'on':''}" title="${done?'Concluída':'Em andamento'}">
+        ${done
+          ? `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`
+          : `<span class="g-badge-pct">${pct}%</span>`}
+      </div>
+      <div class="g-body">
+        <div class="g-title">${esc(x.title)}</div>
+        <div class="g-tags">
+          <span class="tag own-${x.owner}">${x.owner==='shared'?'💞 ':''}${esc(ownerName)}</span>
+          <span class="tag cat">${CAT_EMOJI[x.cat]||'✨'} ${esc(x.cat)}</span>
+          ${dueTag}
+        </div>
+        <div class="prog">
+          <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="prog-foot">
+            <span class="steps-count">${stepInfo}</span>
+            <span class="open-hint">Abrir planner →</span>
+          </div>
+        </div>
+      </div>
+      <div class="g-actions">
+        <button class="icon-btn" title="Excluir" onclick="event.stopPropagation();del('${x.id}')">🗑</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function dueLabel(due,done){
+  const d=new Date(due+'T00:00:00');
+  const today=new Date(); today.setHours(0,0,0,0);
+  const diff=Math.round((d-today)/86400000);
+  const fmt=d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+  if(done) return `<span class="tag due">📅 ${fmt}</span>`;
+  let cls='due', txt=`📅 ${fmt}`;
+  if(diff<0){cls='due over';txt=`⚠️ Atrasada · ${fmt}`;}
+  else if(diff===0){cls='due soon';txt='📅 Hoje!';}
+  else if(diff<=14){cls='due soon';txt=`📅 ${diff}d · ${fmt}`;}
+  return `<span class="tag ${cls}">${txt}</span>`;
+}
+
+function pickOwner(o){
+  ownerPick=o;
+  document.querySelectorAll('#ownerSeg button').forEach(b=>b.classList.toggle('on',b.dataset.on===o));
+}
+function addGoal(){
+  const t=document.getElementById('title');
+  const title=t.value.trim();
+  if(!title){toast('Escreva a meta primeiro 🙂');t.focus();return;}
+  state.goals.push({id:uid(), title, owner:ownerPick,
+    cat:document.getElementById('cat').value,
+    due:document.getElementById('due').value||null,
+    steps:[], milestones:[], notes:'',
+    progress:0, done:false, created:Date.now()});
+  t.value=''; document.getElementById('due').value='';
+  save(); render(); toast('Meta adicionada ✨');
+}
+function del(id){
+  const g=state.goals.find(x=>x.id===id);
+  if(!confirm(`Excluir "${g?g.title:'esta meta'}"?`))return;
+  state.goals=state.goals.filter(x=>x.id!==id);
+  if(plannerId===id) closePlanner();
+  save(); render(); toast('Meta removida');
+}
+
+/* ===================== PLANNER (painel dedicado) ===================== */
+let plannerId=null;
+let stepView='list';
+
+function openPlanner(id){
+  plannerId=id;
+  stepView='list';
+  document.body.classList.add('planner-open');
+  renderPlanner();
+  document.getElementById('planner').scrollTop=0;
+}
+function closePlanner(){
+  plannerId=null;
+  document.body.classList.remove('planner-open');
+}
+function currentGoal(){return state.goals.find(x=>x.id===plannerId);}
+
+function renderPlanner(){
+  const g=currentGoal();
+  if(!g){closePlanner();return;}
+  const ownerName=g.owner==='shared'?'Nós dois':state.profiles[g.owner].name;
+  const pct=goalPct(g);
+  const done=goalDone(g);
+  const nSteps=g.steps.length, nDone=g.steps.filter(s=>s.status==='done').length;
+
+  // --- Etapas: vista em lista OU em kanban (sub-quadro), alternável ---
+  const steps=[...g.steps].sort((x,y)=>{
+    const order={todo:0,doing:1,done:2};
+    if(order[x.status]!==order[y.status]) return order[x.status]-order[y.status];
+    if(x.due&&y.due) return x.due.localeCompare(y.due);
+    if(x.due) return -1; if(y.due) return 1; return 0;
+  });
+  const stepsHTML = stepView==='board'
+    ? stepBoardHTML(g.steps)
+    : (steps.length ? steps.map(stepRowHTML).join('') : `<div class="pl-empty">Nenhuma etapa ainda. Quebre a meta em passos concretos — é assim que o progresso anda.</div>`);
+
+  // --- Marcos (linha do tempo, ordenados por data) ---
+  const ms=[...g.milestones].sort((x,y)=>{
+    if(x.date&&y.date) return x.date.localeCompare(y.date);
+    if(x.date) return -1; if(y.date) return 1; return 0;
+  });
+  const today=new Date(); today.setHours(0,0,0,0);
+  const msHTML = ms.length ? ms.map(m=>{
+    let cls='', label='';
+    if(m.done){cls='done';}
+    else if(m.date){
+      const d=new Date(m.date+'T00:00:00');
+      const diff=Math.round((d-today)/86400000);
+      if(diff<0){cls='over';label='atrasado';}
+      else if(diff<=14){cls='soon';label=diff===0?'hoje':diff+'d';}
+    }
+    const dateFmt=m.date?new Date(m.date+'T00:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'}):'sem data';
+    return `<div class="ms ${cls}">
+      <button class="ms-dot" onclick="toggleMilestone('${m.id}')" title="${m.done?'Concluído':'Marcar como concluído'}">
+        ${m.done?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>':''}
+      </button>
+      <div class="ms-body">
+        <div class="ms-title">${esc(m.title)}</div>
+        <div class="ms-date">📅 ${dateFmt}${label?` · <b>${label}</b>`:''}</div>
+      </div>
+      <button class="icon-btn" title="Excluir marco" onclick="delMilestone('${m.id}')">🗑</button>
+    </div>`;
+  }).join('') : `<div class="pl-empty">Sem marcos. Marcos são datas-chave da jornada (ex: "reservar passagens", "1ª metade poupada").</div>`;
+
+  document.getElementById('planner').innerHTML=`
+    <div class="pl-inner" data-owner="${g.owner}">
+      <button class="pl-back" onclick="closePlanner()">← Voltar às metas</button>
+
+      <div class="pl-hero" data-owner="${g.owner}">
+        <div class="pl-tags">
+          <span class="tag own-${g.owner}">${g.owner==='shared'?'💞 ':''}${esc(ownerName)}</span>
+          <span class="tag cat">${CAT_EMOJI[g.cat]||'✨'} ${esc(g.cat)}</span>
+          ${g.due?dueLabel(g.due,done):''}
+        </div>
+        <h1 class="pl-title" onclick="renameGoal('${g.id}')" title="Clique para renomear">${esc(g.title)}</h1>
+        <div class="pl-prog">
+          <div class="pl-prog-top">
+            <span class="pl-pct">${pct}%</span>
+            <span class="pl-count">${nSteps?`${nDone} de ${nSteps} etapas concluídas`:'defina etapas para acompanhar'}</span>
+          </div>
+          <div class="prog-bar big"><div class="prog-fill" style="width:${pct}%"></div></div>
+          ${done?'<div class="pl-doneflag">🎉 Meta concluída!</div>':''}
+        </div>
+      </div>
+
+      <section class="pl-block">
+        <div class="pl-block-head">
+          <h2>✅ Etapas</h2>
+          <span class="pl-hint">O progresso da meta é calculado por aqui.</span>
+          <div class="view-seg mini">
+            <button data-v="list" class="${stepView==='list'?'on':''}" onclick="setStepView('list')">☰ Lista</button>
+            <button data-v="board" class="${stepView==='board'?'on':''}" onclick="setStepView('board')">▤ Kanban</button>
+          </div>
+        </div>
+        <div class="pl-add">
+          <input type="text" id="stepTitle" placeholder="Nova etapa… ex: Pesquisar passagens" onkeydown="if(event.key==='Enter')addStep()">
+          <input type="date" id="stepDue" title="Prazo (opcional)">
+          <button class="btn primary" onclick="addStep()">Adicionar</button>
+        </div>
+        ${stepView==='board' ? stepsHTML : `<div class="steps-list">${stepsHTML}</div>`}
+      </section>
+
+      <section class="pl-block">
+        <div class="pl-block-head"><h2>🚩 Marcos</h2><span class="pl-hint">Datas-chave na linha do tempo.</span></div>
+        <div class="pl-add">
+          <input type="text" id="msTitle" placeholder="Novo marco… ex: Passagens reservadas" onkeydown="if(event.key==='Enter')addMilestone()">
+          <input type="date" id="msDate" title="Data do marco">
+          <button class="btn primary" onclick="addMilestone()">Adicionar</button>
+        </div>
+        <div class="timeline">${msHTML}</div>
+      </section>
+    </div>`;
+}
+
+/* ---- Etapas: linha (lista) ---- */
+function stepRowHTML(s){
+  const d=s.status==='done';
+  const dtag = s.due?dueLabel(s.due,d):'';
+  return `<div class="step ${d?'done':''}">
+    <div class="check ${d?'on':''}" onclick="cycleStep('${s.id}')" role="checkbox" aria-checked="${d}" title="Clique para avançar o status">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+    </div>
+    <div class="step-body">
+      <div class="step-title">${esc(s.title)}</div>
+      <div class="step-tags">
+        <span class="tag status-${s.status}">${STATUS_LABEL[s.status]}</span>
+        ${dtag}
+      </div>
+    </div>
+    <button class="icon-btn" title="Excluir etapa" onclick="delStep('${s.id}')">🗑</button>
+  </div>`;
+}
+/* ---- Etapas: sub-kanban (dentro do planner) ---- */
+function stepBoardHTML(steps){
+  const cols=['todo','doing','done'].map(st=>{
+    const items=steps.filter(s=>s.status===st);
+    const cards=items.length
+      ? items.map(s=>`<div class="scard" draggable="true" data-id="${s.id}"
+          ondragstart="dragStep(event,'${s.id}')" ondragend="dragEndStep(event)">
+          <div class="scard-title">${esc(s.title)}${s.due?`<div class="scard-due">📅 ${new Date(s.due+'T00:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}</div>`:''}</div>
+          <button class="scard-del" title="Excluir" onclick="delStep('${s.id}')">🗑</button>
+        </div>`).join('')
+      : `<div class="col-empty">Arraste aqui</div>`;
+    return `<div class="col" data-status="${st}"
+        ondragover="event.preventDefault();this.classList.add('dragover')"
+        ondragleave="this.classList.remove('dragover')"
+        ondrop="dropStep(event,'${st}')">
+      <div class="col-head"><h3>${STATUS_LABEL[st]}</h3><span class="col-count">${items.length}</span></div>
+      <div class="col-cards">${cards}</div>
+    </div>`;
+  }).join('');
+  return `<div class="board">${cols}</div>`;
+}
+let dragStepId=null;
+function dragStep(ev,id){dragStepId=id; ev.target.classList.add('dragging');}
+function dragEndStep(ev){ev.target.classList.remove('dragging');}
+function dropStep(ev,status){
+  ev.preventDefault();
+  ev.currentTarget.classList.remove('dragover');
+  if(!dragStepId) return;
+  const g=currentGoal(); if(!g) return;
+  const s=g.steps.find(x=>x.id===dragStepId); if(!s) return;
+  const wasDone=goalDone(g);
+  s.status=status; s.done=(status==='done');
+  dragStepId=null;
+  save(); renderPlanner(); render();
+  celebrateIfDone(g, wasDone);
+}
+function setStepView(v){
+  stepView=v; renderPlanner();
+}
+/* Avança o status ao clicar no checkbox da vista em lista: a fazer → andamento → feito → a fazer */
+function cycleStep(sid){
+  const g=currentGoal(); if(!g)return;
+  const s=g.steps.find(x=>x.id===sid); if(!s)return;
+  const wasDone=goalDone(g);
+  const next={todo:'doing',doing:'done',done:'todo'};
+  s.status=next[s.status]; s.done=(s.status==='done');
+  save(); renderPlanner(); render();
+  celebrateIfDone(g, wasDone);
+}
+
+/* ---- Etapas ---- */
+function addStep(){
+  const g=currentGoal(); if(!g)return;
+  const t=document.getElementById('stepTitle');
+  const title=t.value.trim();
+  if(!title){toast('Escreva a etapa 🙂');t.focus();return;}
+  const due=document.getElementById('stepDue').value||null;
+  g.steps.push({id:uid(),title,due,status:'todo',done:false});
+  save(); renderPlanner(); render();
+}
+function toggleStep(sid){ cycleStep(sid); }
+function delStep(sid){
+  const g=currentGoal(); if(!g)return;
+  const wasDone=goalDone(g);
+  g.steps=g.steps.filter(x=>x.id!==sid);
+  save(); renderPlanner(); render();
+  celebrateIfDone(g, wasDone);
+}
+
+/* ---- Marcos ---- */
+function addMilestone(){
+  const g=currentGoal(); if(!g)return;
+  const t=document.getElementById('msTitle');
+  const title=t.value.trim();
+  if(!title){toast('Escreva o marco 🙂');t.focus();return;}
+  const date=document.getElementById('msDate').value||null;
+  g.milestones.push({id:uid(),title,date,done:false});
+  save(); renderPlanner();
+}
+function toggleMilestone(mid){
+  const g=currentGoal(); if(!g)return;
+  const m=g.milestones.find(x=>x.id===mid); if(!m)return;
+  m.done=!m.done; save(); renderPlanner();
+}
+function delMilestone(mid){
+  const g=currentGoal(); if(!g)return;
+  g.milestones=g.milestones.filter(x=>x.id!==mid);
+  save(); renderPlanner();
+}
+function renameGoal(id){
+  const g=state.goals.find(x=>x.id===id); if(!g)return;
+  const n=prompt('Nome da meta:',g.title);
+  if(n&&n.trim()){g.title=n.trim();save();renderPlanner();render();}
+}
+function setFilter(f){
+  filter=f;
+  document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));
+  render();
+}
+
+/* ===================== PERFIL (tela dedicada) ===================== */
+let profileWho=null;
+const SWATCHES=['#c26b43','#c98a5a','#5c6b3c','#7d8c56','#b8563f','#3f6b8c','#8c5a8c','#3a3326'];
+
+function openProfile(who){
+  profileWho=who;
+  document.body.classList.add('profile-open');
+  renderProfile();
+  document.getElementById('profile').scrollTop=0;
+}
+function closeProfile(){
+  profileWho=null;
+  document.body.classList.remove('profile-open');
+  render(); // nome/avatar/cor podem ter mudado — refletir na tela principal
+}
+function currentProfile(){return state.profiles[profileWho];}
+
+function renderProfile(){
+  const p=currentProfile(); if(!p){closeProfile();return;}
+  const who=profileWho;
+
+  const petsHTML = p.pets.map(pet=>`
+    <div class="pet-card">
+      <button class="pet-del" title="Remover ${esc(pet.name||'pet')}" onclick="delPet('${pet.id}')">✕</button>
+      <div class="pet-photo" style="${pet.photo?`background-image:url('${pet.photo}')`:''}">${pet.photo?'':(pet.emoji||'🐾')}</div>
+      <div class="pet-name">${esc(pet.name||'Sem nome')}</div>
+    </div>`).join('') + `
+    <div class="pet-add" onclick="document.getElementById('petFileInput').click()">
+      <span class="plus-ico">+</span> Adicionar pet
+    </div>`;
+
+  document.getElementById('profile').innerHTML = `
+    <div class="pf-inner">
+      <button class="pl-back" onclick="closeProfile()">← Voltar às metas</button>
+
+      <div class="pf-hero" data-who="${who}">
+        <div class="pf-avatar-wrap">
+          ${avatarHTML(who,96)}
+          <button class="pf-avatar-edit" onclick="toggleAvatarMenu()" title="Trocar avatar">✎</button>
+          <div class="pf-avatar-menu" id="avatarMenu">
+            <div class="seg">
+              <button class="${p.avatarType==='initial'?'on':''}" onclick="setAvatarType('initial')">Inicial</button>
+              <button class="${p.avatarType==='emoji'?'on':''}" onclick="setAvatarType('emoji')">Emoji</button>
+              <button class="${p.avatarType==='photo'?'on':''}" onclick="setAvatarType('photo')">Foto</button>
+            </div>
+            ${p.avatarType==='emoji' ? `<div class="emoji-grid">${['🙂','😄','😎','🥰','🌴','☀️','🌊','⚡','🎨','🎸','📚','🏃','🍳','🧗'].map(e=>`<button onclick="setAvatarEmoji('${e}')">${e}</button>`).join('')}</div>` : ''}
+            ${p.avatarType==='photo' ? `<button class="pf-file-btn" onclick="document.getElementById('avatarFileInput').click()">📷 Escolher foto</button>
+              <input type="file" id="avatarFileInput" accept="image/*" style="display:none" onchange="onAvatarFile(event)">` : ''}
+          </div>
+        </div>
+        <input class="pf-name-input" id="pfName" value="${esc(p.name)}" placeholder="Nome" oninput="updateProfileField('name',this.value)">
+      </div>
+
+      <section class="pf-block">
+        <div class="pf-block-head"><h2>🎨 Identidade</h2></div>
+        <div class="pf-grid">
+          <div class="pf-field">
+            <label>Cor de identificação</label>
+            <div class="color-row">
+              <input type="color" value="${p.color}" oninput="updateProfileField('color',this.value)">
+              <div class="swatches">${SWATCHES.map(c=>`<span class="swatch" style="background:${c}" onclick="setSwatch('${c}')"></span>`).join('')}</div>
+            </div>
+          </div>
+          <div class="pf-field">
+            <label>Aniversário</label>
+            <input type="date" value="${p.birthday||''}" oninput="updateProfileField('birthday',this.value)">
+          </div>
+        </div>
+      </section>
+
+      <section class="pf-block">
+        <div class="pf-block-head"><h2>💬 Sobre</h2></div>
+        <div class="pf-field">
+          <label>Bio curta</label>
+          <textarea placeholder="Uma frase que te define…" oninput="updateProfileField('bio',this.value)">${esc(p.bio||'')}</textarea>
+        </div>
+      </section>
+
+      <section class="pf-block">
+        <div class="pf-block-head"><h2>🐾 Pets</h2></div>
+        <div class="pets-grid">${petsHTML}</div>
+        <input type="file" id="petFileInput" accept="image/*" style="display:none" onchange="onPetFile(event)">
+        <div class="pf-hint-block">📸 Fotos são redimensionadas e comprimidas automaticamente antes de salvar, já que ficam guardadas neste navegador. Poucas fotos grandes podem ocupar bastante espaço — se preferir, use um emoji de bichinho no lugar da foto.</div>
+      </section>
+    </div>`;
+}
+
+function updateProfileField(field,val){
+  const p=currentProfile(); if(!p)return;
+  p[field]=val; save();
+  // nome/cor precisam refletir no header/seções em tempo real; o resto só ao fechar
+  if(field==='name'||field==='color') render();
+}
+function toggleAvatarMenu(){
+  document.getElementById('avatarMenu').classList.toggle('open');
+}
+function setAvatarType(t){
+  const p=currentProfile(); if(!p)return;
+  p.avatarType=t; save(); renderProfile();
+  document.getElementById('avatarMenu').classList.add('open');
+}
+function setAvatarEmoji(e){
+  const p=currentProfile(); if(!p)return;
+  p.avatar=e; p.avatarType='emoji'; save(); renderProfile(); render();
+}
+function setSwatch(c){
+  const p=currentProfile(); if(!p)return;
+  p.color=c; save(); renderProfile(); render();
+}
+
+// Comprime uma imagem (arquivo) para caber com folga no localStorage: redimensiona
+// pro maior lado não passar de `maxSize`px e reexporta como JPEG com qualidade reduzida.
+// Sem isso, uma foto de celular (3-8MB) estouraria o limite do navegador em poucas fotos.
+function compressImage(file, maxSize, quality){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        let {width:w,height:h}=img;
+        if(w>h && w>maxSize){h=Math.round(h*maxSize/w);w=maxSize;}
+        else if(h>maxSize){w=Math.round(w*maxSize/h);h=maxSize;}
+        const canvas=document.createElement('canvas');
+        canvas.width=w; canvas.height=h;
+        canvas.getContext('2d').drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.onerror=reject;
+      img.src=ev.target.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+async function onAvatarFile(e){
+  const file=e.target.files[0]; if(!file)return;
+  try{
+    const dataUrl=await compressImage(file,300,.82);
+    const p=currentProfile();
+    p.avatar=dataUrl; p.avatarType='photo';
+    save(); renderProfile(); render();
+    toast('Foto atualizada 📷');
+  }catch(err){toast('Não consegui ler essa imagem 😕');}
+  e.target.value='';
+}
+async function onPetFile(e){
+  const file=e.target.files[0]; if(!file)return;
+  try{
+    const dataUrl=await compressImage(file,400,.8);
+    const p=currentProfile();
+    const name=prompt('Nome do pet:','')||'';
+    p.pets.push({id:uid(), name:name.trim(), photo:dataUrl, emoji:''});
+    save(); renderProfile();
+    toast('Pet adicionado 🐾');
+  }catch(err){toast('Não consegui ler essa imagem 😕');}
+  e.target.value='';
+}
+function delPet(id){
+  const p=currentProfile(); if(!p)return;
+  if(!confirm('Remover este pet?'))return;
+  p.pets=p.pets.filter(x=>x.id!==id);
+  save(); renderProfile();
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='nossas-metas-backup.json'; a.click();
+  URL.revokeObjectURL(url); toast('Backup exportado ⬇️');
+}
+function importData(e){
+  const file=e.target.files[0]; if(!file)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const data=JSON.parse(r.result);
+      if(!data.goals||!data.names) throw 0;
+      if(!confirm('Isso vai substituir os dados atuais. Continuar?'))return;
+      state=data; save(); render(); toast('Backup importado ⬆️');
+    }catch(err){toast('Arquivo inválido 😕');}
+  };
+  r.readAsText(file); e.target.value='';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let tt;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+// Dispara uma explosão de confete usando as cores dos dois parceiros + oliva.
+// Puramente CSS/JS, sem biblioteca externa — cada peça é uma div com posição,
+// cor, atraso e trajetória (queda + deriva lateral + giro) aleatórios.
+function launchConfetti(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // respeita a preferência do sistema
+  const host=document.getElementById('confetti');
+  const colors=[state.profiles.a.color, state.profiles.b.color, '#5c6b3c', '#e0a878'];
+  const N=70;
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<N;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    const size=6+Math.random()*6;
+    const left=Math.random()*100;
+    const dur=2.2+Math.random()*1.4;
+    const delay=Math.random()*0.35;
+    const drift=(Math.random()*220-110)+'px';
+    const spin=(Math.random()>0.5?1:-1)*(360+Math.random()*360)+'deg';
+    el.style.cssText=`left:${left}%;width:${size}px;height:${size*1.4}px;background:${colors[i%colors.length]};
+      animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift};--spin:${spin}`;
+    frag.appendChild(el);
+  }
+  host.innerHTML='';
+  host.appendChild(frag);
+  clearTimeout(launchConfetti._t);
+  launchConfetti._t=setTimeout(()=>{host.innerHTML='';}, 4200);
+}
+
+// Ponto único de decisão sobre "a meta acabou de ser concluída".
+// Compara o estado anterior (wasDone) com o atual — só celebra na transição
+// de não-concluída para concluída, nunca em re-renderizações ou ao reabrir.
+function celebrateIfDone(g, wasDone){
+  const nowDone=goalDone(g);
+  if(nowDone && !wasDone){
+    launchConfetti();
+    toast(g.owner==='shared' ? 'Meta de vocês dois concluída! 🎉💞' : 'Meta concluída! 🎉');
+  }
+  return nowDone;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(plannerId)closePlanner();
+  else if(profileWho)closeProfile();
+});
+render();
+</script>
+</body>
+</html>
